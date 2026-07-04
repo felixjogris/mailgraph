@@ -18,7 +18,7 @@ Get it from:
 Required Modules
 ----------------
 
-- rrdtool and it's perl module (RRDs)
+- rrdtool and it's perl module (RRDs) released May 26, 2026, or later
   -> http://oss.oetiker.ch/rrdtool/
 
 - File::Tail (which requires Time::HiRes)

@@ -45,7 +45,7 @@ sub rrd_graph(@)
 	# choose carefully the end otherwise rrd will maybe pick the wrong RRA:
 	my $end  = time; $end -= $end % $step;
 	my $date = localtime(time);
-	$date =~ s|:|\\:|g unless $RRDs::VERSION < 1.199908;
+	$date =~ s|:|\\:|g;
 
 	my ($graphret,$xs,$ys) = RRDs::graph($file,
 		'--imgformat', 'PNG',
@@ -60,15 +60,14 @@ sub rrd_graph(@)
 		'--color', 'SHADEA#ffffff',
 		'--color', 'SHADEB#ffffff',
 		'--color', 'BACK#ffffff',
-
-		$RRDs::VERSION < 1.2002 ? () : ( '--slope-mode'),
+		'--slope-mode',
 
 		@rrdargs,
 
 		'COMMENT:['.$date.']\r',
 	);
 
-	my $ERR=RRDs::error;
+	my $ERR = RRDs::error;
 	die "ERROR: $ERR\n" if $ERR;
 }
 
